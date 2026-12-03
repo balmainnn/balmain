@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The site title, shown in the browser tab -->
+<title>saudi</title>
+<link rel="icon" href="pfp.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ 1. COLOURS & FONTS (change them here) ============ */
+:root {
+  --bg: #0c0d10;          /* page background */
+  --panel: #14161b;       /* cards */
+  --line: #252831;        /* borders */
+  --text: #d9dce3;        /* main text */
+  --muted: #7d8394;       /* secondary text */
+  --accent: #8e9bff;      /* highlight colour */
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --display: "Space Grotesk", system-ui, sans-serif;
+}
+
+/* ============ 2. BASE ============ */
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--mono); font-size: 15px; line-height: 1.65;
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+main { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+section { padding: 72px 0 0; }
+h2 { font-family: var(--display); font-size: 1.6rem; margin-bottom: 24px; }
+h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
+
+/* ============ 3. HERO ============ */
+.hero { padding: 72px 0 0; }
+.prompt { color: var(--muted); margin-bottom: 12px; }
+.prompt b { color: var(--accent); font-weight: 500; }
+.hero h1 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(4rem, 18vw, 10rem); line-height: .95; letter-spacing: -.04em;
+}
+.cursor { display: inline-block; width: .08em; height: .8em; background: var(--accent);
+  margin-left: .06em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+/* Logo bar (the profile picture is used only as the site logo) */
+.nav { display: flex; align-items: center; gap: 12px; padding: 24px 0 0; font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.logo { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); }
+.hero p { max-width: 52ch; color: var(--muted); margin-top: 24px; }
+
+/* ============ 4. STACK (tag cloud) ============ */
+.group { margin-bottom: 22px; }
+.group h3 { font-size: .85rem; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span {
+  border: 1px solid var(--line); background: var(--panel);
+  padding: 4px 12px; border-radius: 6px; transition: border-color .2s, color .2s;
+}
+.tags span img { width: 16px; height: 16px; vertical-align: -3px; margin-right: 7px; }
+.tags span:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ============ 5. GITHUB PROJECT CARDS ============ */
+.toolbar { display: flex; gap: 8px; margin-bottom: 18px; align-items: center; color: var(--muted); }
+.toolbar button {
+  font: inherit; color: var(--muted); background: none; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 12px;
+}
+.toolbar button.on { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.card {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+  transition: transform .2s, border-color .2s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.card h3 { font-size: 1rem; word-break: break-word; }
+.card p { color: var(--muted); font-size: .88rem; flex: 1; }
+.meta { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+.lang { display: flex; align-items: center; gap: 6px; }
+.lang img { width: 18px; height: 18px; }
+.card ul { padding-left: 18px; color: var(--muted); font-size: .8rem; }
+.note { color: var(--muted); }
+
+/* ============ 6. DISCORD CARD ============ */
+.discord-wrap { padding-top: 0; }
+.dcard {
+  position: relative; width: 340px; max-width: 100%;
+  background: #111214; border-radius: 16px; padding-bottom: 18px;
+  box-shadow: 0 0 0 1px #2b2d31;
+}
+.banner { height: 90px; background: #5865f2; border-radius: 16px 16px 0 0; }
+.dots {
+  position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(0,0,0,.45); color: #fff; border: 0; cursor: pointer; font-size: 18px; line-height: 1;
+}
+.avatar-wrap { position: relative; width: 84px; height: 84px; margin: -42px 0 0 16px; }
+.avatar {
+  width: 84px; height: 84px; border-radius: 50%; border: 6px solid #111214;
+  background: #5865f2; object-fit: cover; display: grid; place-items: center;
+  font: 700 2rem var(--display); color: #fff;
+}
+.status {
+  position: absolute; right: 2px; bottom: 2px; width: 22px; height: 22px; border-radius: 50%;
+  background: #80848e; border: 4px solid #111214;
+}
+.status.online { background: #23a55a; } .status.idle { background: #f0b232; } .status.dnd { background: #f23f43; }
+.dinner { margin: 10px 14px 0; background: #1e1f22; border-radius: 10px; padding: 14px; }
+.dname { font: 700 1.15rem var(--display); color: #fff; }
+.duser { color: #b5bac1; font-size: .85rem; }
+.dinner hr { border: 0; border-top: 1px solid #2b2d31; margin: 12px 0; }
+.dinner h4 { font-size: .75rem; color: #dbdee1; margin-bottom: 4px; }
+.dinner p { font-size: .85rem; color: #dbdee1; }
+.copy-id {
+  font: inherit; font-size: .8rem; margin-top: 12px; width: 100%; cursor: pointer;
+  background: #2b2d31; color: #dbdee1; border: 0; border-radius: 6px; padding: 8px;
+}
+.copy-id:hover { background: #35373c; }
+
+/* ============ 7. EXPERIENCE TIMELINE ============ */
+.timeline { border-left: 1px solid var(--line); margin-left: 6px; }
+.item { position: relative; padding: 0 0 28px 28px; }
+.item::before {
+  content: ""; position: absolute; left: -5px; top: 8px; width: 9px; height: 9px;
+  border-radius: 50%; background: var(--accent);
+}
+.item h3 { font-family: var(--display); font-size: 1.15rem; }
+.item p { color: var(--muted); }
+
+/* ============ 8. CONTACT ============ */
+.contact { text-align: center; padding: 96px 0 80px; }
+.contact h2::before { content: ""; }
+.btn {
+  display: inline-block; background: var(--accent); color: var(--bg); font-weight: 700;
+  padding: 16px 40px; border-radius: 999px; font-size: 1.05rem; transition: transform .2s;
+}
+.btn:hover { transform: scale(1.05); }
+.handle { display: inline-block; margin-top: 22px; font: inherit; color: var(--text); cursor: pointer;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; }
+.handle:hover { border-color: var(--accent); color: var(--accent); }
+.copy-tg { display: block; margin: 18px auto 0; background: none; border: 0; font: inherit;
+  color: var(--muted); cursor: pointer; }
+.copy-tg:hover { color: var(--accent); }
+
+/* Small "Copied!" popup */
+#toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 80px);
+  background: var(--accent); color: var(--bg); padding: 8px 18px; border-radius: 8px;
+  transition: transform .25s;
+}
+#toast.show { transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+
+<body>
+<main>
+
+  <!-- ===== LOGO ===== -->
+  <div class="nav"><img class="logo" src="pfp.webp" alt="saudi logo"><span>saudi</span></div>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="prompt"><b>saudi@portfolio</b>:~$ whoami</div>
+    <h1>saudi<span class="cursor"></span></h1>
+    <p>16, from Saudi Arabia. I build anticheat systems and dig through Windows internals, memory and packets.</p>
+  </header>
+
+  <!-- ===== STACK ===== -->
+  <section id="stack">
+    <h2>stack</h2>
+    <!-- To add or remove a skill, edit the <span> items below -->
+    <div class="group"><h3>Languages</h3><div class="tags">
+      <span data-icon="cplusplus">C++17/20</span><span data-icon="python">Python</span><span data-icon="java">Java</span><span data-icon="javascript">JavaScript</span><span data-icon="typescript">TypeScript</span><span data-icon="lua">Luau</span><span data-icon="mysql">SQL</span>
+    </div></div>
+    <div class="group"><h3>Systems &amp; forensics</h3><div class="tags">
+      <span>Win32 API</span><span>BAM parsing</span><span>Forensic artifacts</span><span>Process memory</span>
+      <span>DLL inspection</span><span>JVM internals</span><span>Windows event logs</span><span>Packet analysis</span>
+    </div></div>
+    <div class="group"><h3>Backend &amp; tooling</h3><div class="tags">
+      <span>asyncio</span><span>aiohttp</span><span>RCON</span><span>Discord API</span>
+      <span>Webhooks</span><span>Git</span><span>Linux &amp; Windows Server</span>
+    </div></div>
+  </section>
+
+  <!-- ===== PROJECTS (filled in by JavaScript below) ===== -->
+  <section id="projects">
+    <h2>projects</h2>
+    <div class="grid" id="repo-grid"><p class="note">Loading repositories…</p></div>
+  </section>
+
+  <!-- ===== DISCORD ===== -->
+  <section id="discord">
+    <h2>discord</h2>
+    <div class="discord-wrap">
+      <div class="dcard">
+        <div class="banner"></div>
+        <button class="dots" aria-label="More options">&hellip;</button>
+        <div class="avatar-wrap">
+          <!-- JavaScript swaps this for the live avatar -->
+          <div class="avatar" id="d-avatar">s</div>
+          <span class="status" id="d-status"></span>
+        </div>
+        <div class="dinner">
+          <div class="dname" id="d-name">saudi</div>
+          <div class="duser" id="d-user">deleted_user_828429</div>
+          <hr>
+          <h4>About Me</h4>
+          <p>Saudi Arabia, 16</p>
+          <button class="copy-id" id="copy-id">Copy user ID</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience">
+    <h2>experience</h2>
+    <div class="timeline">
+      <div class="item"><h3>Phantom Anticheat Developer</h3><p>Alongside hazardvi &amp; stealthreflex.</p></div>
+      <div class="item"><h3>Minecraft + Roblox Cheat Developer</h3></div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <h2>say hi</h2>
+    <a class="btn" href="https://t.me/doubletextswhenileave" target="_blank" rel="noopener">Contact me on Telegram</a>
+    <button class="copy-tg" data-copy="https://t.me/doubletextswhenileave">tap to copy link</button>
+    <br>
+    <!-- Discord handle: updated live by the script below, tap to copy -->
+    <button class="handle" id="d-handle">discord: <span id="d-handle-text">deleted_user_828429</span></button>
+  </section>
+</main>
+
+<div id="toast" role="status">Copied!</div>
+
+<script>
+/* ============ SETTINGS: change these if anything changes ============ */
+const GITHUB_USER = "balmainnn";
+const DISCORD_ID = "1529151977722875955";
+const FALLBACK_USERNAME = "deleted_user_828429";
+// Name shown in big text on the Discord card. Set to null to sync your live Discord display name instead.
+const DISPLAY_NAME = "saudi";
+
+/* ============ "TAP TO COPY" ============ */
+const toast = document.getElementById("toast");
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { /* clipboard blocked (e.g. file:// on some browsers): use old method */
+    const t = document.createElement("textarea"); t.value = text;
+    document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+  }
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 1400);
+}
+document.getElementById("copy-id").onclick = () => copyText(DISCORD_ID);
+document.getElementById("d-handle").onclick = () => copyText(document.getElementById("d-handle-text").textContent);
+document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(b.dataset.copy));
+
+/* ============ PROJECTS ============ */
+// Language icons are embedded right in this file (no internet needed for them)
+const ICON_SRC = {"python": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48bGluZWFyR3JhZGllbnQgaWQ9InB5dGhvbi1vcmlnaW5hbC1hIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjcwLjI1MiIgeTE9IjEyMzcuNDc2IiB4Mj0iMTcwLjY1OSIgeTI9IjExNTEuMDg5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC41NjMgMCAwIC0uNTY4IC0yOS4yMTUgNzA3LjgxNykiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVBOUZENCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzMwNjk5OCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJweXRob24tb3JpZ2luYWwtYiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIyMDkuNDc0IiB5MT0iMTA5OC44MTEiIHgyPSIxNzMuNjIiIHkyPSIxMTQ5LjUzNyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCguNTYzIDAgMCAtLjU2OCAtMjkuMjE1IDcwNy44MTcpIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkQ0M0IiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkU4NzMiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjcHl0aG9uLW9yaWdpbmFsLWEpIiBkPSJNNjMuMzkxIDEuOTg4Yy00LjIyMi4wMi04LjI1Mi4zNzktMTEuOCAxLjAwNy0xMC40NSAxLjg0Ni0xMi4zNDYgNS43MS0xMi4zNDYgMTIuODM3djkuNDExaDI0LjY5M3YzLjEzN0gyOS45NzdjLTcuMTc2IDAtMTMuNDYgNC4zMTMtMTUuNDI2IDEyLjUyMS0yLjI2OCA5LjQwNS0yLjM2OCAxNS4yNzUgMCAyNS4wOTYgMS43NTUgNy4zMTEgNS45NDcgMTIuNTE5IDEzLjEyNCAxMi41MTloOC40OTFWNjcuMjM0YzAtOC4xNTEgNy4wNTEtMTUuMzQgMTUuNDI2LTE1LjM0aDI0LjY2NWM2Ljg2NiAwIDEyLjM0Ni01LjY1NCAxMi4zNDYtMTIuNTQ4VjE1LjgzM2MwLTYuNjkzLTUuNjQ2LTExLjcyLTEyLjM0Ni0xMi44MzctNC4yNDQtLjcwNi04LjY0NS0xLjAyNy0xMi44NjYtMS4wMDh6TTUwLjAzNyA5LjU1N2MyLjU1IDAgNC42MzQgMi4xMTcgNC42MzQgNC43MjEgMCAyLjU5My0yLjA4MyA0LjY5LTQuNjM0IDQuNjktMi41NiAwLTQuNjMzLTIuMDk3LTQuNjMzLTQuNjktLjAwMS0yLjYwNCAyLjA3My00LjcyMSA0LjYzMy00LjcyMXoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTAuMjYpIi8+PHBhdGggZmlsbD0idXJsKCNweXRob24tb3JpZ2luYWwtYikiIGQ9Ik05MS42ODIgMjguMzh2MTAuOTY2YzAgOC41LTcuMjA4IDE1LjY1NS0xNS40MjYgMTUuNjU1SDUxLjU5MWMtNi43NTYgMC0xMi4zNDYgNS43ODMtMTIuMzQ2IDEyLjU0OXYyMy41MTVjMCA2LjY5MSA1LjgxOCAxMC42MjggMTIuMzQ2IDEyLjU0NyA3LjgxNiAyLjI5NyAxNS4zMTIgMi43MTMgMjQuNjY1IDAgNi4yMTYtMS44MDEgMTIuMzQ2LTUuNDIzIDEyLjM0Ni0xMi41NDd2LTkuNDEySDYzLjkzOHYtMy4xMzhoMzcuMDEyYzcuMTc2IDAgOS44NTItNS4wMDUgMTIuMzQ4LTEyLjUxOSAyLjU3OC03LjczNSAyLjQ2Ny0xNS4xNzQgMC0yNS4wOTYtMS43NzQtNy4xNDUtNS4xNjEtMTIuNTIxLTEyLjM0OC0xMi41MjFoLTkuMjY4ek03Ny44MDkgODcuOTI3YzIuNTYxIDAgNC42MzQgMi4wOTcgNC42MzQgNC42OTIgMCAyLjYwMi0yLjA3NCA0LjcxOS00LjYzNCA0LjcxOS0yLjU1IDAtNC42MzMtMi4xMTctNC42MzMtNC43MTkgMC0yLjU5NSAyLjA4My00LjY5MiA0LjYzMy00LjY5MnoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTAuMjYpIi8+PHJhZGlhbEdyYWRpZW50IGlkPSJweXRob24tb3JpZ2luYWwtYyIgY3g9IjE4MjUuNjc4IiBjeT0iNDQ0LjQ1IiByPSIyNi43NDMiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMCAtLjI0IC0xLjA1NSAwIDUzMi45NzkgNTU3LjU3NikiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNCOEI4QjgiIHN0b3Atb3BhY2l0eT0iLjQ5OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdGN0Y3RiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48cGF0aCBvcGFjaXR5PSIuNDQ0IiBmaWxsPSJ1cmwoI3B5dGhvbi1vcmlnaW5hbC1jKSIgZD0iTTk3LjMwOSAxMTkuNTk3YzAgMy41NDMtMTQuODE2IDYuNDE2LTMzLjA5MSA2LjQxNi0xOC4yNzYgMC0zMy4wOTItMi44NzMtMzMuMDkyLTYuNDE2IDAtMy41NDQgMTQuODE1LTYuNDE3IDMzLjA5Mi02LjQxNyAxOC4yNzUgMCAzMy4wOTEgMi44NzIgMzMuMDkxIDYuNDE3eiIvPjwvc3ZnPgo=", "cplusplus": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTI4IDEyOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBmaWxsPSIjMDA1OTljIiBkPSJNMTE4Ljc2NiA5NS44MmMuODktMS41NDMgMS40NDEtMy4yOCAxLjQ0MS00Ljg0M1YzNi43OGMwLTEuNTU4LS41NS0zLjI5Ny0xLjQ0MS00Ljg0bC01NS4zMiAzMS45NFptMCAwIi8+CiAgPHBhdGggZmlsbD0iIzAwNDQ4MiIgZD0ibTY4LjM2IDEyNi41ODYgNDYuOTMzLTI3LjA5NGMxLjM1Mi0uNzgxIDIuNTgyLTIuMTI5IDMuNDczLTMuNjcybC01NS4zMi0zMS45NEw4LjEyIDk1LjgyYy44OSAxLjU0MyAyLjEyMSAyLjg5IDMuNDczIDMuNjcybDQ2LjkzMyAyNy4wOTRjMi43MDMgMS41NjIgNy4xMyAxLjU2MiA5LjgzMiAwWm0wIDAiLz4KICA8cGF0aCBmaWxsPSIjNjU5YWQyIiBkPSJNMTE4Ljc2NiAzMS45NDFjLS44OTEtMS41NDYtMi4xMjEtMi44OTQtMy40NzMtMy42NzFMNjguMzU5IDEuMTcyYy0yLjcwMy0xLjU2My03LjEyOS0xLjU2My05LjgzMiAwTDExLjU5NCAyOC4yN0M4Ljg5IDI5LjgyOCA2LjY4IDMzLjY2IDYuNjggMzYuNzh2NTQuMTk2YzAgMS41NjIuNTUgMy4zIDEuNDQxIDQuODQzTDYzLjQ0NSA2My44OFptMCAwIi8+CiAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTYzLjQ0NSAyNi4wMzVjLTIwLjg2NyAwLTM3Ljg0MyAxNi45NzctMzcuODQzIDM3Ljg0NHMxNi45NzYgMzcuODQ0IDM3Ljg0MyAzNy44NDRjMTMuNDY1IDAgMjYuMDI0LTcuMjQ3IDMyLjc3LTE4LjkxTDc5Ljg0IDczLjMzNWMtMy4zOCA1Ljg0LTkuNjYgOS40NjUtMTYuMzk1IDkuNDY1LTEwLjQzMyAwLTE4LjkyMi04LjQ4OC0xOC45MjItMTguOTIyIDAtMTAuNDM0IDguNDktMTguOTIyIDE4LjkyMi0xOC45MjIgNi43MyAwIDEzLjAxNyAzLjYyOSAxNi4zOSA5LjQ2NWwxNi4zOC05LjQ3N2MtNi43NS0xMS42NjQtMTkuMzA1LTE4LjkxLTMyLjc3LTE4Ljkxek05Mi44OCA1Ny41N3Y0LjIwN2gtNC4yMDd2NC4yMDNoNC4yMDd2NC4yMDdoNC4yMDNWNjUuOThoNC4yMDN2LTQuMjAzaC00LjIwM1Y1Ny41N0g5Mi44OHptMTUuNzY2IDB2NC4yMDdoLTQuMjA0djQuMjAzaDQuMjA0djQuMjA3aDQuMjA3VjY1Ljk4aDQuMjAzdi00LjIwM2gtNC4yMDNWNTcuNTdoLTQuMjA3eiIvPgo8L3N2Zz4K", "java": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDA3NEJEIiBkPSJNNDcuNjE3IDk4LjEycy00Ljc2NyAyLjc3NCAzLjM5NyAzLjcxYzkuODkyIDEuMTMgMTQuOTQ3Ljk2OCAyNS44NDUtMS4wOTIgMCAwIDIuODcxIDEuNzk1IDYuODczIDMuMzUxLTI0LjQzOSAxMC40Ny01NS4zMDgtLjYwNy0zNi4xMTUtNS45Njl6bS0yLjk4OC0xMy42NjVzLTUuMzQ4IDMuOTU5IDIuODIzIDQuODA1YzEwLjU2NyAxLjA5MSAxOC45MSAxLjE4IDMzLjM1NC0xLjYgMCAwIDEuOTkzIDIuMDI1IDUuMTMyIDMuMTMxLTI5LjU0MiA4LjY0LTYyLjQ0Ni42OC00MS4zMDktNi4zMzZ6Ii8+PHBhdGggZmlsbD0iI0VBMkQyRSIgZD0iTTY5LjgwMiA2MS4yNzFjNi4wMjUgNi45MzUtMS41OCAxMy4xNy0xLjU4IDEzLjE3czE1LjI4OS03Ljg5MSA4LjI2OS0xNy43NzdjLTYuNTU5LTkuMjE1LTExLjU4Ny0xMy43OTIgMTUuNjM1LTI5LjU4IDAgLjAwMS00Mi43MzEgMTAuNjctMjIuMzI0IDM0LjE4N3oiLz48cGF0aCBmaWxsPSIjMDA3NEJEIiBkPSJNMTAyLjEyMyAxMDguMjI5czMuNTI5IDIuOTEtMy44ODggNS4xNTljLTE0LjEwMiA0LjI3Mi01OC43MDYgNS41Ni03MS4wOTQuMTcxLTQuNDUxLTEuOTM4IDMuODk5LTQuNjI1IDYuNTI2LTUuMTkyIDIuNzM5LS41OTMgNC4zMDMtLjQ4NSA0LjMwMy0uNDg1LTQuOTUzLTMuNDg3LTMyLjAxMyA2Ljg1LTEzLjc0MyA5LjgxNSA0OS44MjEgOC4wNzYgOTAuODE3LTMuNjM3IDc3Ljg5Ni05LjQ2OHpNNDkuOTEyIDcwLjI5NHMtMjIuNjg2IDUuMzg5LTguMDMzIDcuMzQ4YzYuMTg4LjgyOCAxOC41MTguNjM4IDMwLjAxMS0uMzI2IDkuMzktLjc4OSAxOC44MTMtMi40NzQgMTguODEzLTIuNDc0cy0zLjMwOCAxLjQxOS01LjcwNCAzLjA1M2MtMjMuMDQyIDYuMDYxLTY3LjU0NCAzLjIzOC01NC43MzEtMi45NTggMTAuODMyLTUuMjM5IDE5LjY0NC00LjY0MyAxOS42NDQtNC42NDN6bTQwLjY5NyAyMi43NDdjMjMuNDIxLTEyLjE2NyAxMi41OTEtMjMuODYgNS4wMzItMjIuMjg1LTEuODQ4LjM4NS0yLjY3Ny43Mi0yLjY3Ny43MnMuNjg4LTEuMDc5IDItMS41NDNjMTQuOTUzLTUuMjU1IDI2LjQ1MSAxNS41MDMtNC44MjMgMjMuNzI1IDAtLjAwMi4zNTktLjMyNy40NjgtLjYxN3oiLz48cGF0aCBmaWxsPSIjRUEyRDJFIiBkPSJNNzYuNDkxIDEuNTg3Uzg5LjQ1OSAxNC41NjMgNjQuMTg4IDM0LjUxYy0yMC4yNjYgMTYuMDA2LTQuNjIxIDI1LjEzLS4wMDcgMzUuNTU5LTExLjgzMS0xMC42NzMtMjAuNTA5LTIwLjA3LTE0LjY4OC0yOC44MTVDNTguMDQxIDI4LjQyIDgxLjcyMiAyMi4xOTUgNzYuNDkxIDEuNTg3eiIvPjxwYXRoIGZpbGw9IiMwMDc0QkQiIGQ9Ik01Mi4yMTQgMTI2LjAyMWMyMi40NzYgMS40MzcgNTctLjggNTcuODE3LTExLjQzNiAwIDAtMS41NzEgNC4wMzItMTguNTc3IDcuMjMxLTE5LjE4NiAzLjYxMi00Mi44NTQgMy4xOTEtNTYuODg3Ljg3NCAwIC4wMDEgMi44NzUgMi4zODEgMTcuNjQ3IDMuMzMxeiIvPjwvc3ZnPg==", "javascript": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjRjBEQjRGIiBkPSJNMS40MDggMS40MDhoMTI1LjE4NHYxMjUuMTg1SDEuNDA4eiIvPjxwYXRoIGZpbGw9IiMzMjMzMzAiIGQ9Ik0xMTYuMzQ3IDk2LjczNmMtLjkxNy01LjcxMS00LjY0MS0xMC41MDgtMTUuNjcyLTE0Ljk4MS0zLjgzMi0xLjc2MS04LjEwNC0zLjAyMi05LjM3Ny01LjkyNi0uNDUyLTEuNjktLjUxMi0yLjY0Mi0uMjI2LTMuNjY1LjgyMS0zLjMyIDQuNzg0LTQuMzU1IDcuOTI1LTMuNDAzIDIuMDIzLjY3OCAzLjkzOCAyLjIzNyA1LjA5MyA0LjcyNCA1LjQwMi0zLjQ5OCA1LjM5MS0zLjQ3NSA5LjE2My01Ljg3OS0xLjM4MS0yLjE0MS0yLjExOC0zLjEyOS0zLjAyMi00LjA0NS0zLjI0OS0zLjYyOS03LjY3Ni01LjQ5OC0xNC43NTYtNS4zNTVsLTMuNjg4LjQ3N2MtMy41MzQuODkzLTYuOTAyIDIuNzQ4LTguODc3IDUuMjM1LTUuOTI2IDYuNzI0LTQuMjM2IDE4LjQ5MiAyLjk3NSAyMy4zMzUgNy4xMDQgNS4zMzIgMTcuNTQgNi41NDUgMTguODczIDExLjUzMSAxLjI5NyA2LjEwNC00LjQ4NiA4LjA4LTEwLjIzNCA3LjM3OC00LjIzNi0uODgxLTYuNTkyLTMuMDM0LTkuMTM5LTYuOTQ5LTQuNjg4IDIuNzEzLTQuNjg4IDIuNzEzLTkuNTA4IDUuNDg1IDEuMTQzIDIuNDk5IDIuMzQ0IDMuNjMgNC4yNiA1Ljc5NSA5LjA2OCA5LjE5OCAzMS43NiA4Ljc0NiAzNS44My01LjE3Ni4xNjUtLjQ3OCAxLjI2MS0zLjY2Ni4zOC04LjU4MXpNNjkuNDYyIDU4Ljk0M0g1Ny43NTNsLS4wNDggMzAuMjcyYzAgNi40MzguMzMzIDEyLjM0LS43MTQgMTQuMTQ5LTEuNzEzIDMuNTU4LTYuMTUyIDMuMTE3LTguMTc1IDIuNDI3LTIuMDU5LTEuMDEyLTMuMTA2LTIuNDUxLTQuMzE5LTQuNDg1LS4zMzMtLjU4NC0uNTgzLTEuMDM2LS42NjctMS4wNzFsLTkuNTIgNS44M2MxLjU4MyAzLjI0OSAzLjkxNSA2LjA2OSA2LjkwMiA3LjkwMSA0LjQ2MiAyLjY3OCAxMC40NTkgMy40OTkgMTYuNzMxIDIuMDU5IDQuMDgyLTEuMTg5IDcuNjA0LTMuNjUyIDkuNDQ4LTcuNDAxIDIuNjY2LTQuOTE1IDIuMDk0LTEwLjg2NCAyLjA3LTE3LjQ0NC4wNi0xMC43MzUuMDAxLTIxLjQ2OC4wMDEtMzIuMjM3eiIvPjwvc3ZnPg==", "typescript": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjIuNjcgNDdoOTkuNjd2NzMuNjdIMjIuNjd6Ii8+PHBhdGggZGF0YS1uYW1lPSJvcmlnaW5hbCIgZmlsbD0iIzAwN2FjYyIgZD0iTTEuNSA2My45MXY2Mi41aDEyNXYtMTI1SDEuNXptMTAwLjczLTVhMTUuNTYgMTUuNTYgMCAwMTcuODIgNC41IDIwLjU4IDIwLjU4IDAgMDEzIDRjMCAuMTYtNS40IDMuODEtOC42OSA1Ljg1LS4xMi4wOC0uNi0uNDQtMS4xMy0xLjIzYTcuMDkgNy4wOSAwIDAwLTUuODctMy41M2MtMy43OS0uMjYtNi4yMyAxLjczLTYuMjEgNWE0LjU4IDQuNTggMCAwMC41NCAyLjM0Yy44MyAxLjczIDIuMzggMi43NiA3LjI0IDQuODYgOC45NSAzLjg1IDEyLjc4IDYuMzkgMTUuMTYgMTAgMi42NiA0IDMuMjUgMTAuNDYgMS40NSAxNS4yNC0yIDUuMi02LjkgOC43My0xMy44MyA5LjlhMzguMzIgMzguMzIgMCAwMS05LjUyLS4xIDIzIDIzIDAgMDEtMTIuNzItNi42M2MtMS4xNS0xLjI3LTMuMzktNC41OC0zLjI1LTQuODJhOS4zNCA5LjM0IDAgMDExLjE1LS43M0w4MiAxMDFsMy41OS0yLjA4Ljc1IDEuMTFhMTYuNzggMTYuNzggMCAwMDQuNzQgNC41NGM0IDIuMSA5LjQ2IDEuODEgMTIuMTYtLjYyYTUuNDMgNS40MyAwIDAwLjY5LTYuOTJjLTEtMS4zOS0zLTIuNTYtOC41OS01LTYuNDUtMi43OC05LjIzLTQuNS0xMS43Ny03LjI0YTE2LjQ4IDE2LjQ4IDAgMDEtMy40My02LjI1IDI1IDI1IDAgMDEtLjIyLThjMS4zMy02LjIzIDYtMTAuNTggMTIuODItMTEuODdhMzEuNjYgMzEuNjYgMCAwMTkuNDkuMjZ6bS0yOS4zNCA1LjI0djUuMTJINTYuNjZ2NDYuMjNINDUuMTVWNjkuMjZIMjguODh2LTVhNDkuMTkgNDkuMTkgMCAwMS4xMi01LjE3QzI5LjA4IDU5IDM5IDU5IDUxIDU5aDIxLjgzeiIvPjwvc3ZnPg==", "lua": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDAwMDgwIiBkPSJNMTEyLjk1Ni43MDhjLTcuOTEyIDAtMTQuMzM1IDYuNDI0LTE0LjMzNSAxNC4zMzZzNi40MjQgMTQuMzM1IDE0LjMzNSAxNC4zMzUgMTQuMzM1LTYuNDEgMTQuMzM1LTE0LjMzNWMwLTcuOTEyLTYuNDI0LTE0LjMzNi0xNC4zMzUtMTQuMzM2ek02NCAxNS4wNThjLTI3LjAyIDAtNDguOTU2IDIxLjkzNS00OC45NTYgNDguOTU1UzM2Ljk3OSAxMTIuOTcgNjQgMTEyLjk3YzI3LjAyIDAgNDguOTU2LTIxLjkzNSA0OC45NTYtNDguOTU2IDAtMjcuMDItMjEuOTM2LTQ4Ljk1Ni00OC45NTYtNDguOTU2eiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik04NC4yODUgMjkuMzkyYy03LjkxIDAtMTQuMzM1IDYuNDI0LTE0LjMzNSAxNC4zMzVzNi40MjQgMTQuMzM2IDE0LjMzNSAxNC4zMzYgMTQuMzM2LTYuNDI0IDE0LjMzNi0xNC4zMzYtNi40MjQtMTQuMzM1LTE0LjMzNS0xNC4zMzV6TTMwLjc3MyA1Ni4zNnYzMi4xMTloMTkuOTYxdi0zLjYxMUgzNC44N1Y1Ni4zNTlabTU3LjU4NCA4LjM3Yy0zLjM1NCAwLTYuMTI2Ljk3NS03LjY2OCAyLjY5Mi0xLjA1NSAxLjE5LTEuNDg4IDIuNTE2LTEuNTgyIDQuODAxaDMuNzA1Yy4zMTEtMi44MjYgMS45ODgtNC4wOTggNS40MjMtNC4wOTggMy4zIDAgNS4xNTMgMS4yMzEgNS4xNTMgMy40MzV2Ljk3NGMwIDEuNTQyLS45MiAyLjIwNS0zLjgyNyAyLjU1Ni01LjE5My42NjMtNS45OTEuODM5LTcuMzk4IDEuNDA3LTIuNjkgMS4wOTUtNC4wNTcgMy4xNjQtNC4wNTcgNi4xNjYgMCA0LjE5MyAyLjkwOCA2LjgzIDcuNTc0IDYuODMgMi45MDcgMCA1LjI0Ny0xLjAxNCA3Ljg0My0zLjM5NS4yNTcgMi4zNCAxLjQwNyAzLjM5NSAzLjc4NyAzLjM5NS43NTcgMCAxLjMyNS0uMDgxIDIuNTE1LS4zOTJ2LTIuNzczYTIuOTE3IDIuOTE3IDAgMCAxLS43OTguMDk1Yy0xLjI4NCAwLTEuOTg4LS42NjMtMS45ODgtMS44MTJWNzEuMDMyYzAtNC4wOTgtMy4wMDItNi4zMDItOC42ODItNi4zMDJ6bS0zMy43NDIuNjY0VjgzLjE5YzAgMy44NCAyLjg2NyA2LjMwMiA3LjM1NyA2LjMwMiAzLjM5NSAwIDUuNTQ1LTEuMTkgNy43MDktNC4yMzN2My4yMTloMy4zVjY1LjM5M2gtMy42NTJ2MTMuMDljMCA0LjcyLTIuNDc1IDcuODA0LTYuMzAyIDcuODA0LTIuOTA3IDAtNC43Ni0xLjc3Mi00Ljc2LTQuNTQ0di0xNi4zNVptMzguNzczIDExLjY3djQuMTM5YzAgMS4yNDQtLjM2NSAxLjk4OC0xLjQ2IDMuMDAyLTEuNTAyIDEuMzY2LTMuMyAyLjA3LTUuNDY0IDIuMDctMi44NjcgMC00LjU0NC0xLjM2Ny00LjU0NC0zLjcwNiAwLTIuNDIgMS42MzYtMy42NjUgNS41NTgtNC4yMzMgMy44ODEtLjUyOCA0LjY4LS43MDMgNS45MS0xLjI3MXoiLz48cGF0aCBmaWxsPSIjODA4MDgwIiBkPSJNNjEuNzMzIDBhNjQuMDYgNjQuMDYgMCAwIDAtNS41Ny40MzZsLjE3OSAxLjQ1OGE2Mi41OTYgNjIuNTk2IDAgMCAxIDUuNDQyLS40MjZ6bTUuNTg1LjA0Ni0uMDc1IDEuNDY4YTYyLjQzMiA2Mi40MzIgMCAwIDEgNS40MzMuNTJMNzIuODguNTc4YTYzLjkxIDYzLjkxIDAgMCAwLTUuNTYxLS41MzJabS0xNi42NjUgMS4zMWE2My4zMDEgNjMuMzAxIDAgMCAwLTUuNDA5IDEuMzk4bC40MyAxLjQwNWE2MS44MzUgNjEuODM1IDAgMCAxIDUuMjg0LTEuMzY3Wm0yNy43Mi4yMzctLjMzIDEuNDMxYTYyLjUzNiA2Mi41MzYgMCAwIDEgNS4yNjIgMS40NTVsLjQ1Mi0xLjM5N2E2My45OTggNjMuOTk4IDAgMCAwLTUuMzg0LTEuNDg5Wk0zOS45OCA0LjYyM2E2My40NDcgNjMuNDQ3IDAgMCAwLTUuMDgxIDIuMzIzbC42NjggMS4zMDhhNjEuOTggNjEuOTggMCAwIDEgNC45NjQtMi4yN3ptNDkuMDEyLjQxLS41NzMgMS4zNTNhNjIuNTM5IDYyLjUzOSAwIDAgMSA0LjkyOSAyLjM0NmwuNjg4LTEuMjk4YTY0LjAxMiA2NC4wMTIgMCAwIDAtNS4wNDQtMi40Wk0zMC4wNCA5LjcwNmE2My45NSA2My45NSAwIDAgMC00LjYgMy4xN2wuODg2IDEuMTczYTYyLjQ4NCA2Mi40ODQgMCAwIDEgNC40OTQtMy4wOTh6bS04LjkwNiA2LjcyOGE2NC4yNDcgNjQuMjQ3IDAgMCAwLTMuOTgzIDMuOTE4bDEuMDc1IDEuMDAxYTYyLjc3NCA2Mi43NzQgMCAwIDEgMy44OTEtMy44Mjd6bS03LjYxIDguMTY1YTY0LjA0IDY0LjA0IDAgMCAwLTMuMjQ3IDQuNTQ2bDEuMjMxLjhhNjIuNTcxIDYyLjU3MSAwIDAgMSAzLjE3Mi00LjQ0em0tNi4wODYgOS4zNTdhNjMuNDU5IDYzLjQ1OSAwIDAgMC0yLjQwOCA1LjA0MmwxLjM1Mi41NzRhNjEuOTkgNjEuOTkgMCAwIDEgMi4zNTItNC45MjV6bTExMy42MjMuOTczLTEuMzEuNjY3YTYyLjYxNiA2Mi42MTYgMCAwIDEgMi4yNjMgNC45NjdsMS4zNjItLjU1YTY0LjA3MyA2NC4wNzMgMCAwIDAtMi4zMTUtNS4wODN6TTMuMDc1IDQ0LjIzYTYzLjM4MiA2My4zODIgMCAwIDAtMS40OSA1LjM4NWwxLjQzMi4zMjhhNjEuOTEgNjEuOTEgMCAwIDEgMS40NTUtNS4yNlptMTIyLjE2NiAxLjA0OS0xLjQwNC40MjlhNjIuNTEzIDYyLjUxMyAwIDAgMSAxLjM2NiA1LjI4NWwxLjQzNy0uMzA2YTYzLjk4MyA2My45ODMgMCAwIDAtMS4zOTktNS40MDl6TS41NzQgNTUuMTA4YTY0LjA5MyA2NC4wOTMgMCAwIDAtLjUyOCA1LjU2MWwxLjQ2Ny4wNzVhNjIuNjIyIDYyLjYyMiAwIDAgMSAuNTE2LTUuNDM0Wm0xMjYuOTg4IDEuMDg4LTEuNDU4LjE3OWE2Mi40NjUgNjIuNDY1IDAgMCAxIC40MjggNS40NDFsMS40NjgtLjA1YTYzLjkxNiA2My45MTYgMCAwIDAtLjQzOC01LjU3ek0xLjQ2OCA2Ni4yMDUgMCA2Ni4yNTVhNjQuMDgyIDY0LjA4MiAwIDAgMCAuNDM1IDUuNTdsMS40NTgtLjE3OWE2Mi42MSA2Mi42MSAwIDAgMS0uNDI1LTUuNDQxWm0xMjUuMDE4IDEuMDcxYTYyLjYzIDYyLjYzIDAgMCAxLS41MTggNS40MzRsMS40NTUuMjAzYTY0LjE2IDY0LjE2IDAgMCAwIC41My01LjU2MXpNMi43OSA3Ny4wMzFsLTEuNDM3LjMwNGE2My4zMzIgNjMuMzMyIDAgMCAwIDEuMzk4IDUuNDFsMS40MDUtLjQzQTYxLjg2NCA2MS44NjQgMCAwIDEgMi43OSA3Ny4wM1ptMTIyLjE4OCAxLjA0NmE2MS45NjYgNjEuOTY2IDAgMCAxLTEuNDU3IDUuMjZsMS4zOTcuNDU0YTYzLjQzIDYzLjQzIDAgMCAwIDEuNDkyLTUuMzg0ek01Ljk4MSA4Ny40NTlsLTEuMzYyLjU1MWE2My40MzQgNjMuNDM0IDAgMCAwIDIuMzIzIDUuMDgybDEuMzA3LS42NjlhNjEuOTY4IDYxLjk2OCAwIDAgMS0yLjI2OC00Ljk2NFptMTE1LjYyNy45OWE2MS45OCA2MS45OCAwIDAgMS0yLjM1NCA0LjkyNWwxLjI5Ni42OWE2My40NDcgNjMuNDQ3IDAgMCAwIDIuNDEtNS4wNHpNMTAuOTQ0IDk3LjE3bC0xLjI0NS43OGE2My45NDkgNjMuOTQ5IDAgMCAwIDMuMTcgNC42bDEuMTcyLS44ODVhNjIuNDgxIDYyLjQ4MSAwIDAgMS0zLjA5Ny00LjQ5NXptMTA1LjUzNC45MDRhNjIuNTQ2IDYyLjU0NiAwIDAgMS0zLjE3MyA0LjQ0bDEuMTU2LjkwNmE2NC4wMjQgNjQuMDI0IDAgMCAwIDMuMjQ5LTQuNTQ1em0tOTguOTYgNy44LTEuMDkyLjk4M2E2NC4yMzUgNjQuMjM1IDAgMCAwIDMuOTE3IDMuOTgzbDEuMDAyLTEuMDc0YTYyLjc3IDYyLjc3IDAgMCAxLTMuODI3LTMuODkyem05Mi4yNC43OWE2Mi43NiA2Mi43NiAwIDAgMS0zLjg5MyAzLjgyNmwuOTgzIDEuMDkyYTY0LjIyMSA2NC4yMjEgMCAwIDAgMy45ODQtMy45MTZ6bS04NC4yNjMgNi42NDgtLjkwNiAxLjE1N2E2NC4wMjYgNjQuMDI2IDAgMCAwIDQuNTQ2IDMuMjQ4bC44LTEuMjMyYTYyLjU1NCA2Mi41NTQgMCAwIDEtNC40NC0zLjE3M3ptNzYuMTYuNjU0YTYyLjQ3NSA2Mi40NzUgMCAwIDEtNC40OTUgMy4wOTZsLjc4IDEuMjQ1YTYzLjk0NSA2My45NDUgMCAwIDAgNC42LTMuMTd6bS02Ny4wMTggNS4yOTQtLjY5MSAxLjI5NmE2My40NSA2My40NSAwIDAgMCA1LjA0IDIuNDA5bC41NzUtMS4zNTJhNjEuOTg0IDYxLjk4NCAwIDAgMS00LjkyNC0yLjM1M3ptNTcuNzc1LjQ5NmE2MS45NTYgNjEuOTU2IDAgMCAxLTQuOTY0IDIuMjY4bC41NTEgMS4zNjJhNjMuNDI1IDYzLjQyNSAwIDAgMCA1LjA4Mi0yLjMyMnptLTQ3Ljc0IDMuNzctLjQ1MyAxLjM5NmE2My40MTkgNjMuNDE5IDAgMCAwIDUuMzg1IDEuNDlsLjMyOS0xLjQzYTYxLjk0OSA2MS45NDkgMCAwIDEtNS4yNi0xLjQ1NnptMzcuNjMyLjMyMmE2Mi4wNSA2Mi4wNSAwIDAgMS01LjI4NCAxLjM2NWwuMzA0IDEuNDM3YTYzLjM2MSA2My4zNjEgMCAwIDAgNS40MS0xLjM5OHptLTI3LjAwMyAyLjEyMi0uMjAzIDEuNDU1YTY0LjA5MyA2NC4wOTMgMCAwIDAgNS41NjEuNTI5bC4wNzUtMS40NjdhNjIuNjA1IDYyLjYwNSAwIDAgMS01LjQzMy0uNTE3em0xNi4zMzUuMTM5YTYyLjYzNSA2Mi42MzUgMCAwIDEtNS40NDIuNDI0bC4wNSAxLjQ2OGE2NC4xMTQgNjQuMTE0IDAgMCAwIDUuNTctLjQzNHoiLz48L3N2Zz4K", "mysql": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDA2MThBIiBkPSJNMTE3LjY4OCA5OC4yNDJjLTYuOTczLS4xOTEtMTIuMjk3LjQ2MS0xNi44NTIgMi4zNzktMS4yOTMuNTQ3LTMuMzU1LjU1OS0zLjU2NiAyLjE4LjcxMS43NDYuODIgMS44NTkgMS4zODcgMi43NzcgMS4wODYgMS43NTQgMi45MjIgNC4xMTMgNC41NTkgNS4zNTIgMS43ODkgMS4zNDggMy42MzMgMi43OTMgNS41NTEgMy45NjEgMy40MTQgMi4wODIgNy4yMjMgMy4yNyAxMC41MDQgNS4zNTIgMS45MzggMS4yMyAzLjg1OSAyLjc3NyA1Ljc1IDQuMTY0LjkzNC42ODQgMS41NjMgMS43NSAyLjc3MyAyLjE4di0uMTk1Yy0uNjM3LS44MTItLjgwMS0xLjkzLTEuMzg3LTIuNzc3bC0yLjU3OC0yLjU3OGMtMi41Mi0zLjM0NC01LjcxOS02LjI4MS05LjExNy04LjcxOS0yLjcxMS0xLjk0OS04Ljc4MS00LjU3OC05LjkxLTcuNzNsLS4xOTktLjE5OWMxLjkyMi0uMjE5IDQuMTcyLS45MTQgNS45NDktMS4zOTEgMi45OC0uNzk3IDUuNjQ1LS41OSA4LjcxOS0xLjM4N2w0LjE2NC0xLjE4N3YtLjc5M2MtMS41NTUtMS41OTQtMi42NjQtMy43MDctNC4zNTktNS4xNTItNC40NDEtMy43ODEtOS4yODUtNy41NTUtMTQuMjczLTEwLjcwMy0yLjc2Ni0xLjc0Ni02LjE4NC0yLjg4My05LjExNy00LjM2My0uOTg4LS40OTYtMi43MTktLjc1OC0zLjM3MS0xLjU4Ni0xLjUzOS0xLjk2MS0yLjM3OS00LjQ0OS0zLjU2Ni02LjczOC0yLjQ4OC00Ljc5My00LjkzLTEwLjAyMy03LjEzNy0xNS4wNjYtMS41MDQtMy40MzctMi40ODQtNi44MjgtNC4zNTktOS45MS05LTE0Ljc5Ny0xOC42ODctMjMuNzMtMzMuNjk1LTMyLjUwOC0zLjE5NS0xLjg2Ny03LjAzOS0yLjYwNS0xMS4xMDItMy41N2wtNi41NDMtLjM5NWMtMS4zMzItLjU1NS0yLjcxNS0yLjE4NC0zLjk2NS0yLjk3N0MxNi45NzcgMy41MiA0LjIyMy0zLjMxMi41MzkgNS42NzItMS43ODUgMTEuMzQgNC4wMTYgMTYuODcxIDYuMDkgMTkuNzQ2YzEuNDU3IDIuMDEyIDMuMzIgNC4yNzMgNC4zNTkgNi41MzkuNjg4IDEuNDkyLjgwNSAyLjk4NCAxLjM5MSA0LjU1OSAxLjQzOCAzLjg4MyAyLjY5NSA4LjEwOSA0LjU1OSAxMS42OTUuOTQxIDEuODE2IDEuOTggMy43MjcgMy4xNzIgNS4zNTIuNzI3Ljk5NiAxLjk4IDEuNDM4IDIuMTggMi45NzMtMS4yMjcgMS43MTUtMS4yOTcgNC4zNzUtMS45ODQgNi41NDMtMy4wOTggOS43Ny0xLjkyNiAyMS45MSAyLjU3OCAyOS4xMzcgMS4zODMgMi4yMjMgNC42NDEgNi45OCA5LjExNyA1LjE1NiAzLjkxOC0xLjU5OCAzLjA0My02LjUzOSA0LjE2NC0xMC45MDIuMjU0LS45ODguMDk4LTEuNzE1LjU5NC0yLjM3OXYuMTk5bDMuNTcgNy4xMzNjMi42NDEgNC4yNTQgNy4zMjQgOC42OTkgMTEuMjk3IDExLjY5OSAyLjA1OSAxLjU1NSAzLjY4IDQuMjQyIDYuMzQ0IDUuMTUydi0uMTk5aC0uMTk5Yy0uNTE2LS44MDUtMS4zMjQtMS4xMzctMS45OC0xLjc4MS0xLjU1MS0xLjUyMy0zLjI3Ny0zLjQxNC00LjU1OS01LjE1Ni0zLjYxMy00LjkwMi02LjgwNS0xMC4yNy05LjcxMS0xNS44NTUtMS4zOTEtMi42NjgtMi41OTgtNS42MDktMy43Ny04LjMyNC0uNDUzLTEuMDQ3LS40NDUtMi42MzMtMS4zODctMy4xNzItMS4yODEgMS45ODgtMy4xNzIgMy41OTgtNC4xNjQgNS45NDUtMS41ODIgMy43NTQtMS43ODkgOC4zMzYtMi4zNzUgMTMuMDgyLS4zNDguMTI1LS4xOTUuMDM5LS4zOTguMTk5LTIuNzYyLS42NjgtMy43My0zLjUwOC00Ljc1OC01Ljk0OS0yLjU5NC02LjE2NC0zLjA3OC0xNi4wOS0uNzkzLTIzLjE5MS41OS0xLjgzNiAzLjI2Mi03LjYxNyAyLjE4LTkuMzE2LS41MTYtMS42OTEtMi4yMTktMi42NzItMy4xNzItMy45NjUtMS4xOC0xLjU5OC0yLjM1NS0zLjcwMy0zLjE3Mi01LjU1MS0yLjEyNS00LjgwNS0zLjExMy0xMC4yMDMtNS4zNTItMTUuMDYyLTEuMDctMi4zMjQtMi44NzUtNC42NzYtNC4zNTktNi43MzgtMS42NDUtMi4yODktMy40ODQtMy45NzctNC43NTgtNi43NDItLjQ1My0uOTg0LTEuMDY2LTIuNTU5LS4zOTgtMy41NjYuMjE1LS42ODQuNTE2LS45NjkgMS4xOTEtMS4xOTEgMS4xNDgtLjg4NyA0LjM1Mi4yOTcgNS41NDcuNzkzIDMuMTggMS4zMiA1LjgzMiAyLjU3OCA4LjUyNyA0LjM2MyAxLjI4OS44NTUgMi41OTggMi41MTIgNC4xNiAyLjk3M2gxLjc4NWMyLjc4OS42NDEgNS45MTQuMTk1IDguNTIzLjk4OCA0LjYwOSAxLjQwMiA4LjczOCAzLjU4MiAxMi40ODggNS45NDkgMTEuNDIyIDcuMjE1IDIwLjc2NiAxNy40OCAyNy4xNTYgMjkuNzM0IDEuMDI3IDEuOTczIDEuNDczIDMuODUyIDIuMzc5IDUuOTQ1IDEuODI0IDQuMjE5IDQuMTI1IDguNTU5IDUuOTQxIDEyLjY4OCAxLjgxNiA0LjExMyAzLjU4MiA4LjI3IDYuMTQ4IDExLjY5NSAxLjM0OCAxLjgwMSA2LjU1MSAyLjc2NiA4LjkxOCAzLjc2NiAxLjY2LjY5OSA0LjM3OSAxLjQzIDUuOTQ5IDIuMzc5IDMgMS44MDkgNS45MDYgMy45NjUgOC43MjMgNS45NDUgMS40MDIuOTkyIDUuNzMgMy4xNjggNS45NDUgNC45NTd6bS04OC42MDUtNzUuNTJjLTEuNDUzLS4wMjctMi40OC4xNTYtMy41NjYuMzk1di4xOTloLjE5NWMuNjk1IDEuNDIyIDEuOTE4IDIuMzQgMi43NzcgMy41NjZsMS45OCA0LjE2NC4xOTktLjE5NWMxLjIyNy0uODY3IDEuNzg5LTIuMjUgMS43ODEtNC4zNjMtLjQ5Mi0uNTItLjU2Mi0xLjE2NC0uOTkyLTEuNzg1LS41NjItLjgyNC0xLjY2LTEuMjg5LTIuMzc1LTEuOTh6bTAgMCIvPjwvc3ZnPgo="};
+const ICONS = { "Python": "python", "C++": "cplusplus", "Java": "java", "JavaScript": "javascript",
+  "TypeScript": "typescript", "Luau": "lua", "C#": "csharp" };
+const icon = (name, size = 18) => ICON_SRC[ICONS[name]]
+  ? `<img alt="" width="${size}" height="${size}" src="${ICON_SRC[ICONS[name]]}">` : "";
+
+// Your four projects. "lang" sets the icon; "fallback" shows if the README can't load.
+const PROJECTS = [
+  { repo: "rewind", lang: "Python", fallback: "Standalone Windows desktop forensic artifact collector." },
+  { repo: "discord-rpc-customiser", lang: "Python", fallback: "Desktop utility for creating a custom Discord Rich Presence." },
+  { repo: "jvm-hook-detect", lang: "C++", fallback: "Read-only Windows utility for gathering evidence about running Java processes." },
+  { repo: "bam-parser", lang: "Python", fallback: "Read-only Windows 10/11 BAM forensic triage desktop application." },
+];
+
+// Escape text so README content can't inject HTML
+const esc = s => (s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Pull a short intro paragraph and up to 3 bullet points out of a README
+function parseReadme(md) {
+  const clean = t => t.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*_]/g, "").trim();
+  let para = "", paraDone = false, inCode = false, bullets = [];
+  for (const raw of md.replace(/\r/g, "").split("\n")) {
+    const l = raw.trim();
+    if (l.startsWith("```")) { inCode = !inCode; continue; }
+    if (inCode) continue;
+    if (!l || l.startsWith("#")) { if (para) paraDone = true; continue; }
+    if (l.startsWith("[![") || l.startsWith("![")) continue;      // skip badges
+    if (/^[-*] /.test(l)) { if (bullets.length < 3) bullets.push(clean(l.slice(2))); paraDone = true; continue; }
+    if (!paraDone && !/^\d+\./.test(l)) para += (para ? " " : "") + clean(l);
+  }
+  // keep the first two sentences, max ~200 characters
+  let out = "";
+  for (const sent of para.split(/(?<=[.!?])\s+/).slice(0, 2)) {
+    if (out && (out + " " + sent).length > 200) break;
+    out = (out + " " + sent).trim();
+  }
+  return { text: out, bullets };
+}
+
+function cardHTML(p, info) {
+  const list = info && info.bullets.length ? `<ul>${info.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : "";
+  return `<a class="card" href="https://github.com/${GITHUB_USER}/${p.repo}" target="_blank" rel="noopener">
+    <h3>${esc(p.repo)}</h3>
+    <p>${esc((info && info.text) || p.fallback)}</p>${list}
+    <div class="meta"><span class="lang">${icon(p.lang)}${esc(p.lang)}</span></div>
+  </a>`;
+}
+
+async function loadProjects() {
+  const grid = document.getElementById("repo-grid");
+  grid.innerHTML = PROJECTS.map(p => cardHTML(p)).join("");        // show cards instantly
+  const infos = await Promise.all(PROJECTS.map(async p => {
+    try {
+      // raw.githubusercontent.com is not limited like the GitHub API
+      const res = await fetch(`https://raw.githubusercontent.com/${GITHUB_USER}/${p.repo}/HEAD/README.md`);
+      return res.ok ? parseReadme(await res.text()) : null;
+    } catch { return null; }
+  }));
+  grid.innerHTML = PROJECTS.map((p, i) => cardHTML(p, infos[i])).join("");
+}
+loadProjects();
+
+// Add icons to the Languages tags in the stack section
+document.querySelectorAll("[data-icon]").forEach(el => {
+  if (ICON_SRC[el.dataset.icon]) el.insertAdjacentHTML("afterbegin", `<img alt="" src="${ICON_SRC[el.dataset.icon]}">`);
+});
+
+/* ============ DISCORD (Lanyard API) ============ */
+async function loadDiscord() {
+  try {
+    const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
+    const json = await res.json();
+    if (!json.success) throw new Error("not tracked by Lanyard");
+    const u = json.data.discord_user;
+    if (!DISPLAY_NAME) document.getElementById("d-name").textContent = u.global_name || u.username;
+    document.getElementById("d-user").textContent = u.username;
+    document.getElementById("d-handle-text").textContent = u.username; // contact section handle
+    document.getElementById("d-status").className = "status " + json.data.discord_status;
+    if (u.avatar) {
+      const ext = u.avatar.startsWith("a_") ? "gif" : "png";
+      const img = document.getElementById("d-avatar");
+      img.outerHTML = `<img class="avatar" id="d-avatar" alt="Discord avatar" src="https://cdn.discordapp.com/avatars/${DISCORD_ID}/${u.avatar}.${ext}?size=256">`;
+    }
+  } catch {
+    // Fallback: keep the static username already in the HTML
+  }
+}
+loadDiscord();
+</script>
+</body>
+</html>
