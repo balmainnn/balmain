@@ -31,12 +31,30 @@ body {
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 main { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-section { padding: 72px 0 0; }
+section { padding: 72px 0 0; scroll-margin-top: 70px; }
 h2 { font-family: var(--display); font-size: 1.6rem; margin-bottom: 24px; }
 h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
 
+/* ============ NAVIGATION PILL ============ */
+.topnav {
+  position: sticky; top: 14px; z-index: 20; margin: 16px auto 0; width: fit-content; max-width: 100%;
+  display: flex; align-items: center; gap: 4px; padding: 6px;
+  background: rgba(20, 22, 27, .82); backdrop-filter: blur(12px);
+  border: 1px solid var(--line); border-radius: 16px;
+}
+.topnav a { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px;
+  color: var(--muted); font-size: .9rem; transition: color .2s, background .2s; }
+.topnav a:hover { color: var(--text); }
+.topnav a.active { color: var(--text); background: #1f222a; }
+.topnav svg { width: 17px; height: 17px; flex: none; }
+.topnav a.join { background: #5865f2; color: #fff; font-weight: 700; margin-left: 6px; padding: 8px 16px; }
+.topnav a.join:hover { background: #6b77f5; }
+@media (max-width: 700px) {            /* phones: icons only, keep the join button text */
+  .topnav a { padding: 10px; } .topnav .lbl { display: none; } .topnav a.join .lbl { display: inline; }
+}
+
 /* ============ 3. HERO ============ */
-.hero { padding: 110px 0 0; }
+.hero { padding: 72px 0 0; }
 .prompt { color: var(--muted); margin-bottom: 12px; }
 .prompt b { color: var(--accent); font-weight: 500; }
 .hero h1 {
@@ -53,6 +71,15 @@ h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
 .clock b { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
 .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #23a55a;
   margin-right: 10px; animation: blink 2s ease-in-out infinite; }
+
+/* ============ COMMISSIONS ============ */
+.sub { color: var(--muted); margin: -12px 0 24px; }
+.com .icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px;
+  border: 1px solid var(--line); color: var(--accent); background: #101217; }
+.com .icon svg { width: 24px; height: 24px; }
+.com:hover { transform: none; }
+.cta { margin-top: 22px; color: var(--muted); }
+.cta a { color: var(--accent); }
 
 /* ============ 4. STACK (tag cloud) ============ */
 .group { margin-bottom: 22px; }
@@ -164,9 +191,19 @@ h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
 <body>
 <main>
 
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="topnav" aria-label="Sections">
+    <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="lbl">home</span></a>
+    <a href="#commissions" data-nav="commissions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg><span class="lbl">commissions</span></a>
+    <a href="#stack" data-nav="stack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span class="lbl">stack</span></a>
+    <a href="#projects" data-nav="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lbl">work</span></a>
+    <a href="#contact" data-nav="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="lbl">contact</span></a>
+    <a class="join" href="https://discord.gg/BY734ZByYr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 6.2c2.9-1.1 6.1-1.1 9 0 1.3 2.2 2 4.6 2.2 7.2-1 .9-2.100 1.500-3.300 1.900l-.8-1.300c.4-.1.800-.3 1.200-.6-2.700 1.200-5.600 1.200-8.300 0 .4.300.8.500 1.200.6l-.8 1.300c-1.200-.4-2.300-1-3.300-1.900.2-2.600.9-5 2.200-7.200zm2.300 4.100a1.200 1.400 0 1 0 0 2.800 1.200 1.400 0 0 0 0-2.800zm4.400 0a1.200 1.400 0 1 0 0 2.800 1.200 1.400 0 0 0 0-2.800z"/></svg><span class="lbl">join discord</span></a>
+  </nav>
+
 
   <!-- ===== HERO ===== -->
-  <header class="hero">
+  <header class="hero" id="home">
     <div class="prompt"><b>saudi@portfolio</b>:~$ whoami</div>
     <h1>saudi<span class="cursor"></span></h1>
   </header>
@@ -177,6 +214,30 @@ h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
     <p style="max-width:60ch">hey i'm saudi, i've been developing for about ~6 months now. mostly everything i make is to solve problems, especially in communities like gaming &amp; DFIR/Forensics</p>
     <!-- Live clock: the script below fills in the time every second -->
     <p class="clock"><span class="pulse"></span>Local Time: <b id="clock-time">--:--:--</b> <span>&middot; UTC+03:00 (Kuwait)</span></p>
+  </section>
+
+  <!-- ===== COMMISSIONS ===== -->
+  <section id="commissions">
+    <h2>commissions</h2>
+    <p class="sub">these are things i can make for you for $</p>
+    <div class="grid">
+      <div class="card com">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <h3>cheats</h3>
+        <p>Custom Minecraft cheat clients (.exe and mod-based) and Roblox scripts, built around the exact features you want and tuned to run smooth and stable.</p>
+      </div>
+      <div class="card com">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M2 12v3M22 12v3"/><circle cx="9" cy="13.5" r=".6"/><circle cx="15" cy="13.5" r=".6"/></svg></div>
+        <h3>discord bots</h3>
+        <p>Bots made to your spec: moderation, tickets, logging, quality-of-life tools or anything custom you can think of. Clean code and built to stay online.</p>
+      </div>
+      <div class="card com">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 3 15 0 18-3-3-3-15 0-18z"/></svg></div>
+        <h3>websites</h3>
+        <p>Landing pages, bio links and interactive 3D sites. Fast, responsive and designed to match your style.</p>
+      </div>
+    </div>
+    <p class="cta">interested? <a href="#contact">hit me up</a> on Telegram or Discord.</p>
   </section>
 
   <!-- ===== STACK ===== -->
@@ -272,6 +333,20 @@ async function copyText(text) {
 document.getElementById("copy-id").onclick = () => copyText(DISCORD_ID);
 document.getElementById("d-handle").onclick = () => copyText(document.getElementById("d-handle-text").textContent);
 document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(b.dataset.copy));
+
+/* ============ NAV: highlight the section you're looking at ============ */
+const navLinks = [...document.querySelectorAll("[data-nav]")];
+function spy() {
+  let current = "home";
+  for (const l of navLinks) {
+    const el = document.getElementById(l.dataset.nav);
+    if (el && el.getBoundingClientRect().top <= 140) current = l.dataset.nav;
+  }
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) current = "contact";  // bottom of page
+  navLinks.forEach(l => l.classList.toggle("active", l.dataset.nav === current));
+}
+addEventListener("scroll", spy, { passive: true });
+spy();
 
 /* ============ LIVE CLOCK (Kuwait, UTC+3, no daylight saving) ============ */
 const clockEl = document.getElementById("clock-time");
