@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The site title, shown in the browser tab -->
 <title>saudi</title>
+<meta name="description" content="saudi: developer. Anticheat, forensics tooling, Discord bots and custom clients.">
+<meta name="theme-color" content="#0c0d10">
+<!-- Link preview (Discord, Telegram, etc.) -->
+<meta property="og:title" content="saudi">
+<meta property="og:description" content="developer. anticheat, forensics tooling, discord bots and custom clients.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzBkMTAiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiM4ZTliZmYiPnM8L3RleHQ+PC9zdmc+">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
@@ -34,6 +41,17 @@ main { max-width: 980px; margin: 0 auto; padding: 0 24px; }
 section { padding: 72px 0 0; scroll-margin-top: 70px; }
 h2 { font-family: var(--display); font-size: 1.6rem; margin-bottom: 24px; }
 h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
+
+/* Fade sections in as you scroll (only if JavaScript runs) */
+.js section.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; }
+.js section.reveal.in { opacity: 1; transform: none; }
+/* Discord activity line */
+.activity { margin-top: 10px; font-size: .8rem; color: #b5bac1; }
+.activity b { color: #fff; font-weight: 500; }
+/* Footer */
+footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: .8rem; }
+footer a:hover { color: var(--accent); }
 
 /* ============ NAVIGATION PILL ============ */
 .topnav {
@@ -78,6 +96,20 @@ h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
   border: 1px solid var(--line); color: var(--accent); background: #101217; }
 .com .icon svg { width: 24px; height: 24px; }
 .com:hover { transform: none; }
+/* Past work gallery */
+.subhead { font-size: .85rem; color: var(--muted); font-weight: 500; margin: 44px 0 12px; }
+.shots { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line);
+  cursor: zoom-in; transition: border-color .2s, transform .2s; }
+.shot img:hover { border-color: var(--accent); transform: translateY(-3px); }
+.shot figcaption { margin-top: 8px; color: var(--muted); font-size: .8rem; }
+.shot figcaption b { color: var(--text); font-weight: 500; }
+#lightbox { position: fixed; inset: 0; z-index: 50; display: none; place-items: center; padding: 24px;
+  background: rgba(5, 6, 8, .88); cursor: zoom-out; }
+#lightbox.open { display: grid; }
+#lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; }
+
 /* How ordering works */
 .steps { list-style: none; padding: 0; display: grid; gap: 14px; margin-top: 36px;
   grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); counter-reset: step; }
@@ -250,6 +282,16 @@ h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
         <p>Landing pages, bio links and interactive 3D sites. Fast, responsive and designed to match your style.</p>
       </div>
     </div>
+    <h3 class="subhead">past work</h3>
+    <div class="shots">
+      <figure class="shot"><img src="work/spectrum-modules.webp" alt="Spectrum Client module menu" loading="lazy">
+        <figcaption><b>Spectrum Client</b> &middot; module menu</figcaption></figure>
+      <figure class="shot"><img src="work/spectrum-hud.webp" alt="Spectrum Client HUD editor" loading="lazy">
+        <figcaption><b>Spectrum Client</b> &middot; HUD editor</figcaption></figure>
+      <figure class="shot"><img src="work/echo-menu.webp" alt="Echo Client combat menu" loading="lazy">
+        <figcaption><b>Echo Client</b> &middot; combat menu</figcaption></figure>
+    </div>
+
     <ol class="steps">
       <li><b>message me</b><span>Tell me what you want on Telegram or Discord.</span></li>
       <li><b>agree on a price</b><span>We lock in the features and the price before I start.</span></li>
@@ -302,6 +344,7 @@ h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
           <hr>
           <h4>About Me</h4>
           <p>Saudi Arabia, 16</p>
+          <div class="activity" id="d-activity" hidden></div>
           <button class="copy-id" id="copy-id">Copy user ID</button>
         </div>
       </div>
@@ -316,6 +359,7 @@ h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
       <div class="item"><h3>Minecraft + Roblox Cheat Developer</h3>
         <p>Owner of Spectrum Client (1.21x) alongside hazardvi.
           <a href="https://discord.gg/wkbxguPbCp" target="_blank" rel="noopener" style="color:var(--accent)">discord.gg/wkbxguPbCp</a></p></div>
+      <div class="item"><h3>Owner of Echo Client (1.21x)</h3><p>Solo project.</p></div>
     </div>
   </section>
 
@@ -328,8 +372,11 @@ h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
     <!-- Discord handle: updated live by the script below, tap to copy -->
     <button class="handle" id="d-handle">discord: <span id="d-handle-text">deleted_user_828429</span></button>
   </section>
+
+  <footer><span>&copy; <span id="year">2026</span> saudi</span><a href="#home">back to top &uarr;</a></footer>
 </main>
 
+<div id="lightbox" aria-hidden="true"><img alt=""></div>
 <div id="toast" role="status">Copied!</div>
 
 <script>
@@ -355,6 +402,15 @@ document.getElementById("copy-id").onclick = () => copyText(DISCORD_ID);
 document.getElementById("d-handle").onclick = () => copyText(document.getElementById("d-handle-text").textContent);
 document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(b.dataset.copy));
 
+/* ============ CLICK A SCREENSHOT TO ENLARGE ============ */
+const lightbox = document.getElementById("lightbox");
+document.querySelectorAll(".shot img").forEach(img => img.onclick = () => {
+  lightbox.querySelector("img").src = img.src;
+  lightbox.classList.add("open");
+});
+lightbox.onclick = () => lightbox.classList.remove("open");
+addEventListener("keydown", e => { if (e.key === "Escape") lightbox.classList.remove("open"); });
+
 /* ============ VOUCHES ============ */
 // Add real customer feedback here. Each entry can have:
 //   name: "who said it", text: "what they said", img: "vouches/1.png" (a screenshot, optional)
@@ -371,6 +427,16 @@ if (VOUCHES.length) {
       ${v.text ? `<p>"${esc(v.text)}"</p>` : ""}
       ${v.name ? `<cite>${esc(v.name)}</cite>` : ""}
     </figure>`).join("");
+}
+
+/* ============ FADE-IN ON SCROLL + FOOTER YEAR ============ */
+document.getElementById("year").textContent = new Date().getFullYear();
+if (typeof IntersectionObserver !== "undefined") {
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.08 });
+  document.querySelectorAll("main section").forEach(sec => { sec.classList.add("reveal"); io.observe(sec); });
 }
 
 /* ============ NAV: highlight the section you're looking at ============ */
@@ -469,6 +535,19 @@ document.querySelectorAll("[data-icon]").forEach(el => {
 });
 
 /* ============ DISCORD (Lanyard API) ============ */
+// Show what you're listening to / playing (Lanyard sends this with your presence)
+function showActivity(d) {
+  const box = document.getElementById("d-activity");
+  let html = "";
+  if (d.listening_to_spotify && d.spotify) html = `Listening to <b>${esc(d.spotify.song)}</b> by ${esc(d.spotify.artist)}`;
+  else {
+    const game = (d.activities || []).find(a => a.type === 0);   // type 0 = playing
+    if (game) html = `Playing <b>${esc(game.name)}</b>`;
+  }
+  box.innerHTML = html;
+  box.hidden = !html;
+}
+
 async function loadDiscord() {
   try {
     // cache-buster + no-store so the browser never shows a stale copy
@@ -480,6 +559,7 @@ async function loadDiscord() {
     document.getElementById("d-user").textContent = u.username;
     document.getElementById("d-handle-text").textContent = u.username; // contact section handle
     document.getElementById("d-status").className = "status " + json.data.discord_status;
+    showActivity(json.data);
     if (u.avatar) {
       const ext = u.avatar.startsWith("a_") ? "gif" : "png";
       const img = document.getElementById("d-avatar");
