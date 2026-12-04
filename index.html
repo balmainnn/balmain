@@ -78,6 +78,19 @@ h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
   border: 1px solid var(--line); color: var(--accent); background: #101217; }
 .com .icon svg { width: 24px; height: 24px; }
 .com:hover { transform: none; }
+/* How ordering works */
+.steps { list-style: none; padding: 0; display: grid; gap: 14px; margin-top: 36px;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); counter-reset: step; }
+.steps li { counter-increment: step; border-left: 1px solid var(--line); padding: 2px 0 2px 16px; }
+.steps li::before { content: "0" counter(step); color: var(--accent); font-size: .8rem; }
+.steps b { display: block; font-family: var(--display); font-size: 1.02rem; font-weight: 500; }
+.steps span { color: var(--muted); font-size: .85rem; }
+/* Vouches */
+.vouches h3 { font-size: .85rem; color: var(--muted); font-weight: 500; margin: 40px 0 12px; }
+.vouch { margin: 0; }
+.vouch p { color: var(--text); font-size: .9rem; }
+.vouch img { width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+.vouch cite { font-style: normal; color: var(--muted); font-size: .8rem; }
 .cta { margin-top: 22px; color: var(--muted); }
 .cta a { color: var(--accent); }
 
@@ -237,6 +250,14 @@ h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
         <p>Landing pages, bio links and interactive 3D sites. Fast, responsive and designed to match your style.</p>
       </div>
     </div>
+    <ol class="steps">
+      <li><b>message me</b><span>Tell me what you want on Telegram or Discord.</span></li>
+      <li><b>agree on a price</b><span>We lock in the features and the price before I start.</span></li>
+      <li><b>i build it</b><span>You get updates and previews while I work.</span></li>
+      <li><b>pay &amp; receive</b><span>Payment and delivery are sorted in DMs.</span></li>
+    </ol>
+    <!-- Vouches: filled in by the VOUCHES list in the script. Hidden while the list is empty. -->
+    <div class="vouches" id="vouches" hidden><h3>vouches</h3><div class="grid" id="vouch-grid"></div></div>
     <p class="cta">interested? <a href="#contact">hit me up</a> on Telegram or Discord.</p>
   </section>
 
@@ -334,6 +355,24 @@ document.getElementById("copy-id").onclick = () => copyText(DISCORD_ID);
 document.getElementById("d-handle").onclick = () => copyText(document.getElementById("d-handle-text").textContent);
 document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(b.dataset.copy));
 
+/* ============ VOUCHES ============ */
+// Add real customer feedback here. Each entry can have:
+//   name: "who said it", text: "what they said", img: "vouches/1.png" (a screenshot, optional)
+// While the list is empty the vouches block stays hidden.
+const VOUCHES = [
+  // { name: "username", text: "Great work, fast delivery!" },
+  // { name: "username", img: "vouches/1.png" },
+];
+if (VOUCHES.length) {
+  document.getElementById("vouches").hidden = false;
+  document.getElementById("vouch-grid").innerHTML = VOUCHES.map(v => `
+    <figure class="card vouch">
+      ${v.img ? `<img src="${esc(v.img)}" alt="Vouch from ${esc(v.name)}">` : ""}
+      ${v.text ? `<p>"${esc(v.text)}"</p>` : ""}
+      ${v.name ? `<cite>${esc(v.name)}</cite>` : ""}
+    </figure>`).join("");
+}
+
 /* ============ NAV: highlight the section you're looking at ============ */
 const navLinks = [...document.querySelectorAll("[data-nav]")];
 function spy() {
@@ -376,7 +415,7 @@ const PROJECTS = [
 ];
 
 // Escape text so README content can't inject HTML
-const esc = s => (s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function esc(s) { return (s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
 // Pull a short intro paragraph and up to 3 bullet points out of a README
 function parseReadme(md) {
