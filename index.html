@@ -77,7 +77,7 @@ h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
 .card p, .card li, .card h3 { overflow-wrap: anywhere; }
 .card h3 { font-size: 1rem; word-break: break-word; }
 .card p { color: var(--muted); font-size: .88rem; flex: 1; }
-.meta { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+.meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--muted); }
 .lang { display: flex; align-items: center; gap: 6px; }
 .lang img { width: 18px; height: 18px; }
 .card ul { padding-left: 18px; color: var(--muted); font-size: .8rem; }
@@ -171,7 +171,7 @@ h2::before { content: "~/"; color: var(--accent); margin-right: 6px; }
     <h2>stack</h2>
     <!-- To add or remove a skill, edit the <span> items below -->
     <div class="group"><h3>Languages</h3><div class="tags">
-      <span data-icon="cplusplus">C++17/20</span><span data-icon="python">Python</span><span data-icon="java">Java</span><span data-icon="javascript">JavaScript</span><span data-icon="typescript">TypeScript</span><span data-icon="lua">Luau</span><span data-icon="mysql">SQL</span>
+      <span data-icon="cplusplus">C++17/20</span><span data-icon="python">Python</span><span data-icon="java">Java</span><span data-icon="javascript">JavaScript</span><span data-icon="typescript">TypeScript</span><span data-icon="lua">Luau</span><span data-icon="rust">Rust</span><span data-icon="mysql">SQL</span>
     </div></div>
     <div class="group"><h3>Systems &amp; forensics</h3><div class="tags">
       <span>Win32 API</span><span>BAM parsing</span><span>Forensic artifacts</span><span>Process memory</span>
@@ -270,7 +270,7 @@ const icon = (name, size = 18) => ICON_SRC[ICONS[name]]
 
 // Your four projects. "lang" sets the icon; "fallback" shows if the README can't load.
 const PROJECTS = [
-  { repo: "Luma", lang: "Rust", url: "https://balmainnn.github.io/Luma/", tag: "Mac & Windows · open source",
+  { repo: "Luma", lang: "Rust", url: "https://balmainnn.github.io/Luma/", tag: "Mac & Windows",
     fallback: "A free desktop music player that turns your desktop into a glass player with moving wallpapers and time-synced lyrics. Follows Spotify, Apple Music and YouTube Music, with no account or tracking." },
   { repo: "rewind", lang: "Python", fallback: "Standalone Windows desktop forensic artifact collector." },
   { repo: "discord-rpc-customiser", lang: "Python", fallback: "Desktop utility for creating a custom Discord Rich Presence." },
